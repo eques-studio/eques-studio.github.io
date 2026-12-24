@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Aksiyon Platform Oyunu</title>
+  <meta name="description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Kapalı teste katıl." />
+  <meta name="theme-color" content="#0B0B0F" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://eques-studio.github.io/tr/" />
+  <link rel="alternate" hreflang="en" href="https://eques-studio.github.io/" />
+  <link rel="alternate" hreflang="tr" href="https://eques-studio.github.io/tr/" />
+  <link rel="alternate" hreflang="x-default" href="https://eques-studio.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eques Studio" />
+  <meta property="og:url" content="https://eques-studio.github.io/tr/" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Divine Knight: Ascent of Wrath — Eques Studio" />
+  <meta property="og:description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Kapalı teste katıl." />
+  <meta property="og:image" content="https://eques-studio.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Divine Knight: Ascent of Wrath ana görseli: sisli kaleye bakan kırmızı pelerinli, beyaz saçlı şövalye" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://eques-studio.github.io/tr/",
+  "name": "Divine Knight: Ascent of Wrath",
+  "inLanguage": "tr",
+  "isPartOf": {
+    "@id": "https://eques-studio.github.io/#website"
+  },
+  "about": {
+    "@id": "https://eques-studio.github.io/#game"
+  },
+  "publisher": {
+    "@id": "https://eques-studio.github.io/#studio"
+  }
+}
+  </script>
+</head>
+<body>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Single-Line Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Eques Studio Ana Sayfa">
+        <img src="../assets/eques-crest.png" alt="Eques Studio Crest" class="brand-crest" width="38" height="44" />
+        <span class="brand-wordmark">EQUES <span class="gold-text">STUDIO</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#home" class="nav-link">ANA SAYFA</a>
+        <a href="#divine-knight" class="nav-link">DIVINE KNIGHT</a>
+        <a href="#roadmap" class="nav-link">YOL HARİTASI</a>
+        <a href="#studio" class="nav-link">STÜDYO</a>
+        <a href="#contact" class="nav-link">İLETİŞİM</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../" class="lang-link" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <a href="#notify" class="btn-cta-nav" id="nav-cta">KAPALI TESTE KATIL</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#home" class="mobile-link">ANA SAYFA</a>
+      <a href="#divine-knight" class="mobile-link">DIVINE KNIGHT</a>
+      <a href="#roadmap" class="mobile-link">YOL HARİTASI</a>
+      <a href="#studio" class="mobile-link">STÜDYO</a>
+      <a href="#contact" class="mobile-link">İLETİŞİM</a>
+      <a href="#notify" class="btn-cta-mobile">KAPALI TESTE KATIL</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow-right" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>GELİŞTİRİLİYOR &bull; YAKINDA</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-top">DIVINE KNIGHT</span>
+            <span class="title-bottom">ASCENT OF <span class="wrath-text">WRATH</span></span>
+          </h1>
+
+          <p class="hero-tagline">
+            Kaderini çeliğin, zamanlamanın ve iradenin belirlediği amansız bir 2D aksiyon yolculuğu.
+          </p>
+
+          <div class="platform-badges" aria-label="Çıkacağı platformlar">
+            <div class="platform-badge">
+              <svg class="platform-icon android-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+              </svg>
+              <span>Google Play (Android)</span>
+              <span class="soon-tag">YAKINDA</span>
+            </div>
+
+            <div class="platform-badge">
+              <svg class="platform-icon windows-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.5l8-1.1v7.1H3V5.5zm0 13l8 1.1v-7.1H3v6zm9-14.2l9-1.3v8.5h-9V4.3zm0 15.4l9 1.3v-8.5h-9v7.2z"/>
+              </svg>
+              <span>Windows PC</span>
+              <span class="soon-tag">YAKINDA</span>
+            </div>
+          </div>
+
+          <form class="notify-form" id="notify" novalidate>
+            <div class="input-wrap">
+              <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 7l9 6 9-6"></path>
+              </svg>
+              <input
+                type="email"
+                id="notify-email"
+                placeholder="E-posta adresin"
+                aria-label="E-posta adresi"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">E-POSTAYLA KATIL</button>
+          </form>
+
+          <p class="form-note" id="notify-feedback">
+            E-posta uygulaman hazır bir mesajla açılır, göndermen yeterli. Kapalı test davetleri ilk olarak gönderilecek.
+          </p>
+
+          <div class="hero-secondary-actions">
+            <a href="#roadmap" class="btn-secondary">
+              <span>YOL HARİTASINI GÖR</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="knight-aura-crimson" aria-hidden="true"></div>
+          <div class="knight-aura-gold" aria-hidden="true"></div>
+          <div class="knight-frame">
+            <img
+              src="../assets/knight-hero.png"
+              alt="Divine Knight: Ascent of Wrath kahramanı, gümüş zırhı ve kırmızı peleriniyle elinde kılıç tutuyor"
+              fetchpriority="high"
+              class="knight-img"
+              width="512"
+              height="470"
+            />
+            <div class="knight-bottom-fade" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Features Section -->
+    <section class="section" id="divine-knight">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">DENEYİM</span>
+          <h2 class="section-title">SENİ NE BEKLİYOR</h2>
+          <p class="section-subtitle">
+            Bilgisayarda ve mobilde akıcı 2D dövüş için tasarlandı. Şu anda ilk oynanabilir sürümü hazırlıyoruz.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path>
+              </svg>
+            </div>
+            <h3>Sert 2D Aksiyon</h3>
+            <p>Yakın dövüş komboları, belirleyici savuşturmalar ve becerini ödüllendiren akıcı hareketler.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 2l3 6 6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1 3-6z"></path>
+              </svg>
+            </div>
+            <h3>Zorlu Boss Savaşları</h3>
+            <p>Sabrını, dikkatini ve reflekslerini sınayan çok aşamalı düşmanlar.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+                <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+              </svg>
+            </div>
+            <h3>Bilgisayar ve Mobil</h3>
+            <p>Windows için klavye ve gamepad, Android için rahat dokunmatik kontrollerle birlikte geliştiriliyor.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path>
+              </svg>
+            </div>
+            <h3>Karanlık Fantastik Atmosfer</h3>
+            <p>Özenle hazırlanan 2D çizimler, kasvetli ışıklar ve seni içine çeken sesler.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Character Section -->
+    <section class="section" id="elian">
+      <div class="container elian-grid">
+        <div class="elian-visual">
+          <img src="../assets/elian-lethe.webp" alt="Divine Knight: Ascent of Wrath oyununun beyaz saçlı şövalyesi Elian Lethe, gümüş zırhı ve kırmızı peleriniyle" width="498" height="1100" loading="lazy" />
+        </div>
+        <div class="elian-text">
+          <span class="section-kicker">ŞÖVALYE</span>
+          <h2 class="section-title">ELIAN LETHE</h2>
+          <p>
+            Yeminine bağlı soylu bir şövalye. Herkes umudunu yitirirken Elian kılıcını kuşanıp krallığa korku salan kaleye doğru yola çıkıyor.
+          </p>
+          <p>
+            Elian olarak savaşırsın: yakından, hızlı ve savaşın gidişatını tek bir doğru savuşturmayla değiştirebilecek kadar keskin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="world">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">DÜNYA</span>
+          <h2 class="section-title">KUŞATMA ALTINDA BİR KRALLIK</h2>
+          <p class="section-subtitle">Son köyün ötesinde kimsenin isteyerek geçmediği bir bataklık var. Bataklığın ötesinde ise Corvus yükseliyor.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="card">
+            <h3>Krallık</h3>
+            <p>Bir zamanlar huzurlu ve bolluk içindeydi, şimdi karanlıktan korkuyor. Köyler bir sonraki baskını bekliyor ve sabahı görmeyi umuyor.</p>
+          </article>
+          <article class="card">
+            <h3>Corvi</h3>
+            <p>Uzun süre masal sanılan, kargaya benzeyen bataklık yaratıkları. Gece gelirler ve asla tek başlarına gelmezler.</p>
+          </article>
+          <article class="card">
+            <h3>Corvus</h3>
+            <p>Ülkenin üzerine gölgesi düşen lanetli kale. Krallığı tehdit eden her şeyin izi onun kapılarına çıkıyor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="combat">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">DÖVÜŞ</span>
+          <h2 class="section-title">ELIAN NASIL SAVAŞIR</h2>
+          <p class="section-subtitle">Düşmanı oku, anını seç, karşılık ver. Yolculuk boyunca bunlara güveneceksin.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="card">
+            <h3>Kılıç Komboları</h3>
+            <p>Hızlı darbeleri art arda bağla, koşarken bile hızını kesmeden saldır.</p>
+          </article>
+          <article class="card">
+            <h3>Blok ve Savuşturma</h3>
+            <p>Hayatta kalmak için gardını al ya da tam zamanında yapıp darbeyi savuştur.</p>
+          </article>
+          <article class="card">
+            <h3>Atılma</h3>
+            <p>Tehlikenin içinden sıyrıl, düşman toparlanmadan mesafeyi kapat.</p>
+          </article>
+          <article class="card">
+            <h3>Dalış Darbesi</h3>
+            <p>Havadan yere çakıl ve etrafa şok dalgası yay.</p>
+          </article>
+          <article class="card">
+            <h3>Kasırga</h3>
+            <p>Ulti gücünü doldur ve çevrendeki her şeyi biç.</p>
+          </article>
+          <article class="card">
+            <h3>Elian&rsquo;ın Kodeksi</h3>
+            <p>Keşfettiklerini topla, hikâyeyi kendi hızında bir araya getir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">İLK BAKIŞ</span>
+          <h2 class="section-title">ÇELİK VE GÖLGE</h2>
+          <p class="section-subtitle">
+            Geliştirilmekte olan Divine Knight: Ascent of Wrath oyunundan görseller.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <img class="gallery-main" src="../assets/divine-knight-key-art.webp" alt="Divine Knight: Ascent of Wrath ana görseli: sisli kaleye bakan kırmızı pelerinli, beyaz saçlı şövalye" width="1280" height="720" loading="lazy" />
+          <img src="../assets/elian-lethe-attack.webp" alt="Divine Knight: Ascent of Wrath, Elian Lethe dövüşte kılıcını saplıyor" width="960" height="540" loading="lazy" />
+          <img src="../assets/divine-knight-night-sky.webp" alt="Divine Knight: Ascent of Wrath ortam çizimi: dağların üzerinde hilal ve uzakta bir kale" width="960" height="540" loading="lazy" />
+          <img src="../assets/elian-lethe-castle.webp" alt="Divine Knight: Ascent of Wrath, Elian Lethe toz ve kıvılcımlar arasında karanlık kaleye bakıyor" width="960" height="540" loading="lazy" />
+          <img src="../assets/divine-knight-swamp.webp" alt="Divine Knight: Ascent of Wrath ortam çizimi: eğri ağaçlar ve yıkık kemerlerle sisli bataklık" width="960" height="540" loading="lazy" />
+          <img src="../assets/corvi-enemy.webp" alt="Divine Knight: Ascent of Wrath, parlayan zehir şişesi tutan kukuletalı karga yaratık, Corvi düşmanı" width="960" height="540" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Development Roadmap Section -->
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">GELİŞTİRME DURUMU</span>
+          <h2 class="section-title">YÜKSELİŞ ŞEKİLLENİYOR</h2>
+          <p class="section-subtitle">
+            Divine Knight: Ascent of Wrath henüz çıkmadı. Kapalı betaya ve çıkışa giden yolu buradan takip edebilirsin.
+          </p>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="roadmap-item is-done">
+            <div class="roadmap-marker">
+              <span class="phase-num">01</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Temel Hareket ve Dövüş Prototipi</h3>
+                <span class="badge badge-done">TAMAMLANDI</span>
+              </div>
+              <p>Karakter fiziği, yakın dövüş sistemi ve iki platformun kontrolleri için temel hazır.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item is-active">
+            <div class="roadmap-marker">
+              <span class="phase-num">02</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Boss Yapay Zekâsı ve Bölüm Tasarımı</h3>
+                <span class="badge badge-progress">DEVAM EDİYOR</span>
+              </div>
+              <p>Düşman davranışları, çok aşamalı boss savaşları, görsel efektler ve atmosferik bölümler hazırlanıyor.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-marker">
+              <span class="phase-num">03</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Android Kapalı Beta (Google Play Testi)</h3>
+                <span class="badge badge-upcoming">SIRADA</span>
+              </div>
+              <p>Dokunmatik kontrolleri, performansı ve dengeyi iyileştirmek için Google Play üzerinde kapalı test.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-marker">
+              <span class="phase-num">04</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Resmî Çıkış: Android ve Windows</h3>
+                <span class="badge badge-soon">YAKINDA</span>
+              </div>
+              <p>Divine Knight: Ascent of Wrath, Google Play ve Windows PC’de herkese açılıyor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio & Meet the Team Section -->
+    <section class="section studio-section" id="studio">
+      <img src="../assets/eques-crest.png" alt="" class="studio-watermark" aria-hidden="true" />
+      <div class="container studio-container">
+        <div class="section-header">
+          <span class="section-kicker">HAKKIMIZDA</span>
+          <h2 class="section-title">EQUES STUDIO</h2>
+          <p class="section-subtitle studio-intro">
+            Eques Studio, Android ve Windows için atmosferik 2D aksiyon oyunları geliştiren üç kişilik bağımsız bir oyun stüdyosu.
+          </p>
+        </div>
+
+        <div class="team-heading-wrap">
+          <h3 class="team-heading">EKİPLE TANIŞ</h3>
+        </div>
+
+        <div class="team-grid">
+          <article class="card team-card">
+            <div class="team-emblem">
+              <!-- Crown emblem for Developer & Project Manager -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M3 18h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 18z"></path>
+                <path d="M4 21h16"></path>
+              </svg>
+            </div>
+            <h4 class="team-name">Kadir İnce</h4>
+            <span class="role-badge">Geliştirici ve Proje Yöneticisi</span>
+            <p class="team-desc">
+              Projenin yönünü, mimarisini ve temel oynanış sistemlerini yönetiyor, ilk prototipten çıkışa kadar ekibi bir arada tutuyor.
+            </p>
+          </article>
+
+          <article class="card team-card">
+            <div class="team-emblem">
+              <!-- Crossed swords emblem for Game Developer -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path>
+                <path d="M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"></path>
+              </svg>
+            </div>
+            <h4 class="team-name">Emir Günç</h4>
+            <span class="role-badge">Oyun Geliştiricisi</span>
+            <p class="team-desc">
+              2D dövüş mekaniklerini, karakter hareketlerini, boss davranışlarını ve oyunun bilgisayar ile mobildeki performansını geliştiriyor.
+            </p>
+          </article>
+
+          <article class="card team-card">
+            <div class="team-emblem">
+              <!-- Quill emblem for Graphic Designer & Narrative Writer -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z"></path>
+                <path d="M16 8L2 22"></path>
+                <path d="M17.5 15H9"></path>
+              </svg>
+            </div>
+            <h4 class="team-name">Muhammet Ali Göksel</h4>
+            <span class="role-badge">Grafik Tasarımcı ve Hikâye Yazarı</span>
+            <p class="team-desc">
+              Divine Knight: Ascent of Wrath oyununun karanlık fantastik görsel kimliğini, arayüz ve grafiklerini tasarlıyor, dünyasını ve hikâyesini yazıyor.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SORULAR</span>
+          <h2 class="section-title">MERAK EDİLENLER</h2>
+          <p class="section-subtitle">Divine Knight: Ascent of Wrath hakkında kısa cevaplar.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="card">
+            <summary>Nasıl bir oyun?</summary>
+            <p>Yakın mesafe kılıç dövüşü, keşif ve boss savaşları üzerine kurulu 2D karanlık fantastik bir aksiyon platform oyunu.</p>
+          </details>
+          <details class="card">
+            <summary>Hangi platformlara çıkacak?</summary>
+            <p>Google Play üzerinden Android&rsquo;e ve Windows PC&rsquo;ye.</p>
+          </details>
+          <details class="card">
+            <summary>Gamepad ile oynanabilecek mi?</summary>
+            <p>Evet. Oyunu klavye ve fare, gamepad ve Android&rsquo;de dokunmatik kontrollerle oynanacak şekilde geliştiriyoruz.</p>
+          </details>
+          <details class="card">
+            <summary>Ne zaman çıkacak?</summary>
+            <p>Henüz bir tarih yok. Her adımı buradan ve Instagram&rsquo;dan duyuruyoruz: <a href="https://www.instagram.com/equesstudi0/" target="_blank" rel="noopener noreferrer">@equesstudi0</a>.</p>
+          </details>
+          <details class="card">
+            <summary>Kapalı teste nasıl katılırım?</summary>
+            <p>Sayfanın başındaki formu kullan ya da <a href="mailto:equest.364@gmail.com">equest.364@gmail.com</a> adresine yaz. Kapalı test davetleri ilk olarak gönderilecek.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Contact & Legal Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <img src="../assets/eques-crest.png" alt="Eques Studio Crest" class="brand-crest" width="34" height="40" />
+          <span class="brand-wordmark">EQUES <span class="gold-text">STUDIO</span></span>
+        </a>
+        <p class="footer-desc">
+          Android ve Windows PC için atmosferik 2D aksiyon oyunları.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>İLETİŞİM</h4>
+        <a href="mailto:equest.364@gmail.com" class="footer-link">equest.364@gmail.com</a>
+        <a
+          href="https://www.instagram.com/equesstudi0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Instagram'da Eques Studio"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@equesstudi0</span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>YASAL VE BAĞLANTILAR</h4>
+        <a href="../privacy-policy.html" class="footer-link">Gizlilik Politikası (İngilizce)</a>
+        <a href="#roadmap" class="footer-link">Yol Haritası</a>
+        <a href="#studio" class="footer-link">Ekip Hakkında</a>
+        <a href="#faq" class="footer-link">Sorular</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Eques Studio. Tüm hakları saklıdır.</p>
+      <p class="footer-note">Divine Knight: Ascent of Wrath &mdash; Yakında Android ve Windows'ta</p>
+      <p class="footer-credit">Site yapımcısı: Muhammet Ali Göksel</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

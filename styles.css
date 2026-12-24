@@ -951,6 +951,82 @@ body {
   }
 }
 
+/* World, combat and FAQ */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.info-grid h3 {
+  margin: 0 0 0.5rem;
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.info-grid p,
+.faq-list p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.faq-list .card {
+  padding: 1.1rem 1.35rem;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq-list summary:focus-visible,
+.lang-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.faq-list p {
+  margin-top: 0.75rem;
+}
+
+.faq-list a {
+  color: var(--gold-soft);
+}
+
+.lang-link {
+  padding: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.lang-link:hover {
+  color: var(--gold);
+}
+
+.footer-credit {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Gallery */
 .gallery-grid {
   display: grid;
@@ -1046,5 +1122,17 @@ body {
 
   .roadmap-marker {
     display: none;
+  }
+}
+
+/* Switch to the menu button before the navbar runs out of room */
+@media (max-width: 1100px) {
+  .nav-links,
+  .nav-actions .btn-cta-nav {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
   }
 }

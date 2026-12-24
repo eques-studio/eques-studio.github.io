@@ -33,6 +33,7 @@
   // 3. Launch notify form: opens a prepared email to the studio (no server needed)
   const notifyForm = document.getElementById("notify");
   const feedback = document.getElementById("notify-feedback");
+  const isTurkish = document.documentElement.lang === "tr";
 
   if (notifyForm && emailInput && feedback) {
     notifyForm.addEventListener("submit", function (event) {
@@ -41,7 +42,9 @@
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailPattern.test(value)) {
-        feedback.textContent = "Please enter a valid email address.";
+        feedback.textContent = isTurkish
+          ? "Lütfen geçerli bir e-posta adresi yaz."
+          : "Please enter a valid email address.";
         feedback.className = "form-note error";
         emailInput.focus();
         return;
@@ -58,7 +61,9 @@
         encodeURIComponent(body);
 
       feedback.textContent =
-        "Press send in your email app to finish. Nothing opened? Write to equest.364@gmail.com.";
+        isTurkish
+        ? "Tamamlamak için e-posta uygulamanda gönder'e bas. Açılmadıysa equest.364@gmail.com adresine yaz."
+        : "Press send in your email app to finish. Nothing opened? Write to equest.364@gmail.com.";
       feedback.className = "form-note success";
       emailInput.value = "";
     });
