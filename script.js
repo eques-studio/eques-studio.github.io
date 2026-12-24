@@ -34,8 +34,10 @@
       ? {
           first: "İlk yemini eden sen ol.",
           offline: "Sayaca şu an ulaşılamıyor.",
-          goal: function (n) { return "Sıradaki sancak: " + n + " şövalye"; },
+          goal: function (n) { return "Sıradaki hedef: " + n + " şövalye"; },
           hero: function (n) { return n + " şövalye hazır. Sen de katıl."; },
+          opened: function (n) { return n + ". şövalye sensin ve bir sancak açtın!"; },
+          unlocked: "Sancak açıldı",
           done: function (n) { return "Yeminin kabul edildi. " + n + ". şövalyesin."; },
           fail: "Yeminin sayılamadı. Birazdan tekrar dene.",
           sending: "Yeminin kaydediliyor…",
@@ -46,8 +48,10 @@
       : {
           first: "Be the first to take the oath.",
           offline: "The counter can't be reached right now.",
-          goal: function (n) { return "Next banner: " + n + " knights"; },
+          goal: function (n) { return "Next goal: " + n + " knights"; },
           hero: function (n) { return n + (n === "1" ? " knight is" : " knights are") + " ready. Join them."; },
+          opened: function (n) { return "You are knight #" + n + " and you opened a banner!"; },
+          unlocked: "Banner opened",
           done: function (n) { return "Your oath is sworn. You are knight #" + n + "."; },
           fail: "Your oath could not be counted. Please try again shortly.",
           sending: "Recording your oath…",
@@ -77,6 +81,7 @@
       // Never step backwards if an older reply arrives late
       if (known && total < shown) return;
       const from = shown;
+      openBanners(total, known);
       shown = total;
       known = true;
       el("number").hidden = total === 0;
@@ -109,6 +114,29 @@
         );
         if (t < 1) requestAnimationFrame(roll);
       })(start);
+    }
+
+    // Banners: art stays a silhouette until the shared total reaches its goal
+    const banners = Array.from(document.querySelectorAll(".banner"));
+    function openBanners(total, celebrateNew) {
+      banners.forEach(function (banner) {
+        if (banner.dataset.open || total < Number(banner.dataset.goal)) return;
+        banner.dataset.open = "true";
+        const art = new Image();
+        art.onload = function () {
+          const img = banner.querySelector("img");
+          img.src = art.src;
+          img.alt = banner.dataset.alt;
+          banner.querySelector("strong").textContent = banner.dataset.title;
+          banner.querySelector(".banner-text span").textContent = text.unlocked;
+          banner.classList.add("is-open");
+          if (celebrateNew && !calm) banner.classList.add("is-breaking");
+        };
+        art.onerror = function () {
+          delete banner.dataset.open; // try again on the next refresh
+        };
+        art.src = banner.dataset.art;
+      });
     }
 
     function call(action) {
@@ -180,6 +208,10 @@
           celebrate();
           show(number);
           markSworn(number);
+          const opened = banners.some(function (banner) {
+            return Number(banner.dataset.goal) === number;
+          });
+          if (opened) el("message").textContent = text.opened(format(number));
         })
         .catch(function () {
           el("button").disabled = false;
