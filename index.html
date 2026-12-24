@@ -3,14 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eques Studio — Divine Knight: Ascent of Wrath</title>
-  <meta name="description" content="Eques Studio — Independent game studio crafting Divine Knight: Ascent of Wrath, an upcoming 2D dark-fantasy action game for Android and Windows PC." />
+  <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Action Platformer</title>
+  <meta name="description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Join the closed test." />
   <meta name="theme-color" content="#0B0B0F" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://eques-studio.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eques Studio" />
+  <meta property="og:url" content="https://eques-studio.github.io/" />
+  <meta property="og:title" content="Divine Knight: Ascent of Wrath — Eques Studio" />
+  <meta property="og:description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Join the closed test." />
+  <meta property="og:image" content="https://eques-studio.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Divine Knight: Ascent of Wrath key art: a white-haired knight in a red cloak facing a misty castle" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://eques-studio.github.io/#studio",
+        "name": "Eques Studio",
+        "url": "https://eques-studio.github.io/",
+        "logo": "https://eques-studio.github.io/assets/eques-crest.png",
+        "email": "equest.364@gmail.com",
+        "description": "Independent three-person game studio building atmospheric 2D action games for Android and Windows.",
+        "sameAs": [
+          "https://www.instagram.com/equesstudi0/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://eques-studio.github.io/#website",
+        "name": "Eques Studio",
+        "url": "https://eques-studio.github.io/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://eques-studio.github.io/#studio"
+        }
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://eques-studio.github.io/#game",
+        "name": "Divine Knight: Ascent of Wrath",
+        "alternateName": "Divine Knight",
+        "url": "https://eques-studio.github.io/",
+        "image": "https://eques-studio.github.io/assets/og-image.jpg",
+        "description": "An upcoming 2D dark-fantasy action platformer built around tight melee combat, parries and multi-phase boss fights.",
+        "genre": [
+          "Action",
+          "Platformer",
+          "Dark fantasy"
+        ],
+        "gamePlatform": [
+          "Android",
+          "Windows PC"
+        ],
+        "operatingSystem": "Android, Windows",
+        "applicationCategory": "GameApplication",
+        "creativeWorkStatus": "In development",
+        "author": {
+          "@id": "https://eques-studio.github.io/#studio"
+        },
+        "publisher": {
+          "@id": "https://eques-studio.github.io/#studio"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <canvas id="ember-canvas" aria-hidden="true"></canvas>
@@ -102,15 +174,16 @@
                 type="email"
                 id="notify-email"
                 placeholder="Your email for the launch signal"
+                aria-label="Email address"
                 autocomplete="email"
                 required
               />
             </div>
-            <button type="submit" class="btn-primary">NOTIFY ME ON LAUNCH</button>
+            <button type="submit" class="btn-primary">JOIN BY EMAIL</button>
           </form>
 
           <p class="form-note" id="notify-feedback">
-            Closed Test invites go out first. No spam &mdash; one signal when the gates open.
+            Opens your email app with a ready message &mdash; just press send. Closed Test invites go out first.
           </p>
 
           <div class="hero-secondary-actions">
@@ -129,7 +202,8 @@
           <div class="knight-frame">
             <img
               src="assets/knight-hero.png"
-              alt="Divine Knight character artwork"
+              alt="Divine Knight: Ascent of Wrath hero in silver armor and a red cloak, sword in hand"
+              fetchpriority="high"
               class="knight-img"
               width="512"
               height="470"
@@ -192,6 +266,25 @@
             <h3>Dark Fantasy Atmosphere</h3>
             <p>Hand-crafted 2D art, moody lighting, and atmospheric audio built to immerse without distraction.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">FIRST LOOK</span>
+          <h2 class="section-title">STEEL AND SHADOW</h2>
+          <p class="section-subtitle">
+            Artwork from Divine Knight: Ascent of Wrath, still in development.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <img class="gallery-main" src="assets/divine-knight-key-art.webp" alt="Divine Knight: Ascent of Wrath key art: a white-haired knight in a red cloak facing a misty castle" width="1280" height="720" loading="lazy" />
+          <img src="assets/divine-knight-castle.webp" alt="Divine Knight: Ascent of Wrath environment art: torchlit gothic castle walls at night" width="960" height="540" loading="lazy" />
+          <img src="assets/divine-knight-night-sky.webp" alt="Divine Knight: Ascent of Wrath environment art: crescent moon over mountains and a distant castle" width="960" height="540" loading="lazy" />
         </div>
       </div>
     </section>

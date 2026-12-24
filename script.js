@@ -30,7 +30,7 @@
     });
   }
 
-  // 3. Frontend-only launch notify form feedback
+  // 3. Launch notify form: opens a prepared email to the studio (no server needed)
   const notifyForm = document.getElementById("notify");
   const feedback = document.getElementById("notify-feedback");
 
@@ -47,10 +47,18 @@
         return;
       }
 
+      const subject = "Closed Test / Launch signup";
+      const body =
+        "Hi Eques Studio,\n\nPlease add me to the Divine Knight: Ascent of Wrath closed test and launch list.\n\nMy email: " +
+        value;
+      window.location.href =
+        "mailto:equest.364@gmail.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+
       feedback.textContent =
-        "Signal received for " +
-        value +
-        ". Watch our Instagram (@equesstudi0) for Closed Beta & launch announcements!";
+        "Press send in your email app to finish. Nothing opened? Write to equest.364@gmail.com.";
       feedback.className = "form-note success";
       emailInput.value = "";
     });
