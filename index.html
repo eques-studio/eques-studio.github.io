@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eques Studio — Divine Knight: Ascent of Wrath</title>
+  <meta name="description" content="Eques Studio — Independent game studio crafting Divine Knight: Ascent of Wrath, an upcoming 2D dark-fantasy action game for Android and Windows PC." />
+  <meta name="theme-color" content="#0B0B0F" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Single-Line Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Eques Studio Home">
+        <img src="assets/eques-crest.png" alt="Eques Studio Crest" class="brand-crest" width="38" height="44" />
+        <span class="brand-wordmark">EQUES <span class="gold-text">STUDIO</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#divine-knight" class="nav-link">DIVINE KNIGHT</a>
+        <a href="#roadmap" class="nav-link">ROADMAP</a>
+        <a href="#studio" class="nav-link">STUDIO</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#notify" class="btn-cta-nav" id="nav-cta">JOIN CLOSED TEST</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#home" class="mobile-link">HOME</a>
+      <a href="#divine-knight" class="mobile-link">DIVINE KNIGHT</a>
+      <a href="#roadmap" class="mobile-link">ROADMAP</a>
+      <a href="#studio" class="mobile-link">STUDIO</a>
+      <a href="#contact" class="mobile-link">CONTACT</a>
+      <a href="#notify" class="btn-cta-mobile">JOIN CLOSED TEST</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow-right" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>IN DEVELOPMENT &bull; COMING SOON</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-top">DIVINE KNIGHT</span>
+            <span class="title-bottom">ASCENT OF <span class="wrath-text">WRATH</span></span>
+          </h1>
+
+          <p class="hero-tagline">
+            A relentless 2D action journey where steel, timing, and resolve decide your fate.
+          </p>
+
+          <div class="platform-badges" aria-label="Upcoming Platforms">
+            <div class="platform-badge">
+              <svg class="platform-icon android-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 00-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67a.643.643 0 00-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 001 18h22a10.81 10.81 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+              </svg>
+              <span>Google Play (Android)</span>
+              <span class="soon-tag">COMING SOON</span>
+            </div>
+
+            <div class="platform-badge">
+              <svg class="platform-icon windows-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.5l8-1.1v7.1H3V5.5zm0 13l8 1.1v-7.1H3v6zm9-14.2l9-1.3v8.5h-9V4.3zm0 15.4l9 1.3v-8.5h-9v7.2z"/>
+              </svg>
+              <span>Windows PC</span>
+              <span class="soon-tag">COMING SOON</span>
+            </div>
+          </div>
+
+          <form class="notify-form" id="notify" novalidate>
+            <div class="input-wrap">
+              <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 7l9 6 9-6"></path>
+              </svg>
+              <input
+                type="email"
+                id="notify-email"
+                placeholder="Your email for the launch signal"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">NOTIFY ME ON LAUNCH</button>
+          </form>
+
+          <p class="form-note" id="notify-feedback">
+            Closed Test invites go out first. No spam &mdash; one signal when the gates open.
+          </p>
+
+          <div class="hero-secondary-actions">
+            <a href="#roadmap" class="btn-secondary">
+              <span>VIEW ROADMAP</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="knight-aura-crimson" aria-hidden="true"></div>
+          <div class="knight-aura-gold" aria-hidden="true"></div>
+          <div class="knight-frame">
+            <img
+              src="assets/knight-hero.png"
+              alt="Divine Knight character artwork"
+              class="knight-img"
+              width="512"
+              height="470"
+            />
+            <div class="knight-bottom-fade" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Features Section -->
+    <section class="section" id="divine-knight">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">THE EXPERIENCE</span>
+          <h2 class="section-title">WHAT AWAITS YOU</h2>
+          <p class="section-subtitle">
+            Crafted for crisp 2D combat on both desktop and mobile &mdash; currently being forged for its first playable milestone.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path>
+              </svg>
+            </div>
+            <h3>Brutal 2D Action Combat</h3>
+            <p>Tight melee combos, decisive parries, and responsive movement tuned for skill-driven encounters.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 2l3 6 6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1 3-6z"></path>
+              </svg>
+            </div>
+            <h3>Formidable Boss Encounters</h3>
+            <p>Multi-phase guardians designed to challenge your patience, pattern reading, and execution.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+                <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+              </svg>
+            </div>
+            <h3>Cross-Platform Play</h3>
+            <p>Built simultaneously for Windows keyboard/gamepad precision and intuitive Android touch controls.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path>
+              </svg>
+            </div>
+            <h3>Dark Fantasy Atmosphere</h3>
+            <p>Hand-crafted 2D art, moody lighting, and atmospheric audio built to immerse without distraction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Development Roadmap Section -->
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">DEVELOPMENT STATUS</span>
+          <h2 class="section-title">FORGING THE ASCENT</h2>
+          <p class="section-subtitle">
+            Divine Knight: Ascent of Wrath is currently unreleased. Follow our milestones toward Closed Beta and full launch.
+          </p>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="roadmap-item is-done">
+            <div class="roadmap-marker">
+              <span class="phase-num">01</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Core Movement &amp; Combat Prototype</h3>
+                <span class="badge badge-done">COMPLETED</span>
+              </div>
+              <p>Foundational player physics, melee attack loops, and cross-platform input architecture established.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item is-active">
+            <div class="roadmap-marker">
+              <span class="phase-num">02</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Boss AI &amp; Level Design</h3>
+                <span class="badge badge-progress">IN PROGRESS</span>
+              </div>
+              <p>Crafting enemy state machines, multi-phase boss patterns, visual effects, and atmospheric stages.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-marker">
+              <span class="phase-num">03</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Android Closed Beta (Google Play Testing)</h3>
+                <span class="badge badge-upcoming">UPCOMING</span>
+              </div>
+              <p>Private closed testing wave on Google Play to refine mobile touch ergonomics, frame pacing, and balance.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-marker">
+              <span class="phase-num">04</span>
+            </div>
+            <div class="card roadmap-card">
+              <div class="roadmap-top">
+                <h3>Official Release &mdash; Android &amp; Windows</h3>
+                <span class="badge badge-soon">COMING SOON</span>
+              </div>
+              <p>Public launch of Divine Knight: Ascent of Wrath across Google Play Store and Windows PC.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio & Meet the Team Section -->
+    <section class="section studio-section" id="studio">
+      <img src="assets/eques-crest.png" alt="" class="studio-watermark" aria-hidden="true" />
+      <div class="container studio-container">
+        <div class="section-header">
+          <span class="section-kicker">ABOUT US</span>
+          <h2 class="section-title">EQUES STUDIO</h2>
+          <p class="section-subtitle studio-intro">
+            Eques Studio is a passionate 3-person independent game studio building atmospheric 2D action experiences for Android and Windows.
+          </p>
+        </div>
+
+        <div class="team-heading-wrap">
+          <h3 class="team-heading">MEET THE TEAM</h3>
+        </div>
+
+        <div class="team-grid">
+          <article class="card team-card">
+            <div class="team-emblem">
+              <!-- Crown emblem for Developer & Project Manager -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M3 18h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 18z"></path>
+                <path d="M4 21h16"></path>
+              </svg>
+            </div>
+            <h4 class="team-name">Kadir İnce</h4>
+            <span class="role-badge">Developer &amp; Project Manager</span>
+            <p class="team-desc">
+              Leads project direction, architecture, and core gameplay systems, keeping the team aligned from early prototypes to cross-platform release on Android and Windows.
+            </p>
+          </article>
+
+          <article class="card team-card">
+            <div class="team-emblem">
+              <!-- Crossed swords emblem for Game Developer -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"></path>
+                <path d="M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"></path>
+              </svg>
+            </div>
+            <h4 class="team-name">Emir Günç</h4>
+            <span class="role-badge">Game Developer</span>
+            <p class="team-desc">
+              Builds responsive 2D combat mechanics, character movement, boss behaviors, and cross-platform performance for both PC and mobile players.
+            </p>
+          </article>
+
+          <article class="card team-card">
+            <div class="team-emblem">
+              <!-- Quill emblem for Graphic Designer & Narrative Writer -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z"></path>
+                <path d="M16 8L2 22"></path>
+                <path d="M17.5 15H9"></path>
+              </svg>
+            </div>
+            <h4 class="team-name">Muhammet Ali Göksel</h4>
+            <span class="role-badge">Graphic Designer &amp; Narrative Writer</span>
+            <p class="team-desc">
+              Crafts the dark-fantasy visual identity, UI/graphic assets, and the lore, worldbuilding, and narrative behind Divine Knight: Ascent of Wrath.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact & Legal Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <img src="assets/eques-crest.png" alt="Eques Studio Crest" class="brand-crest" width="34" height="40" />
+          <span class="brand-wordmark">EQUES <span class="gold-text">STUDIO</span></span>
+        </a>
+        <p class="footer-desc">
+          Forging atmospheric 2D action games for Android &amp; Windows PC.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <a href="mailto:equest.364@gmail.com" class="footer-link">equest.364@gmail.com</a>
+        <a
+          href="https://www.instagram.com/equesstudi0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Eques Studio on Instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@equesstudi0</span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>LEGAL &amp; LINKS</h4>
+        <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+        <a href="#roadmap" class="footer-link">Development Roadmap</a>
+        <a href="#studio" class="footer-link">About the Team</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Eques Studio. All rights reserved.</p>
+      <p class="footer-note">Divine Knight: Ascent of Wrath &mdash; Coming Soon on Android &amp; Windows</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
