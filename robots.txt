@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eques-studio.github.io/sitemap.xml
+Sitemap: https://equesstudio.com/sitemap.xml
