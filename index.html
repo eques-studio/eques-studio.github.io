@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Action Platformer</title>
-  <meta name="description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Join the closed test." />
+  <meta name="description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Take the oath and join the ascent." />
   <meta name="theme-color" content="#0B0B0F" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Eques Studio" />
   <meta property="og:url" content="https://eques-studio.github.io/" />
   <meta property="og:title" content="Divine Knight: Ascent of Wrath — Eques Studio" />
-  <meta property="og:description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Join the closed test." />
+  <meta property="og:description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Take the oath and join the ascent." />
   <meta property="og:image" content="https://eques-studio.github.io/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -112,7 +112,7 @@
 
       <div class="nav-actions">
         <a href="tr/" class="lang-link" hreflang="tr" lang="tr" aria-label="Türkçe sürüm">TR</a>
-        <a href="#notify" class="btn-cta-nav" id="nav-cta">JOIN CLOSED TEST</a>
+        <a href="#oath" class="btn-cta-nav" id="nav-cta">TAKE THE OATH</a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
           <span></span>
           <span></span>
@@ -128,7 +128,7 @@
       <a href="#roadmap" class="mobile-link">ROADMAP</a>
       <a href="#studio" class="mobile-link">STUDIO</a>
       <a href="#contact" class="mobile-link">CONTACT</a>
-      <a href="#notify" class="btn-cta-mobile">JOIN CLOSED TEST</a>
+      <a href="#oath" class="btn-cta-mobile">TAKE THE OATH</a>
     </div>
   </header>
 
@@ -172,27 +172,10 @@
             </div>
           </div>
 
-          <form class="notify-form" id="notify" novalidate>
-            <div class="input-wrap">
-              <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M3 7l9 6 9-6"></path>
-              </svg>
-              <input
-                type="email"
-                id="notify-email"
-                placeholder="Your email for the launch signal"
-                aria-label="Email address"
-                autocomplete="email"
-                required
-              />
-            </div>
-            <button type="submit" class="btn-primary">JOIN BY EMAIL</button>
-          </form>
-
-          <p class="form-note" id="notify-feedback">
-            Opens your email app with a ready message &mdash; just press send. Closed Test invites go out first.
-          </p>
+          <div class="oath-invite">
+            <a href="#oath" class="btn-primary">ARE YOU READY? TAKE THE OATH</a>
+            <p class="form-note" id="oath-hero-count" hidden></p>
+          </div>
 
           <div class="hero-secondary-actions">
             <a href="#roadmap" class="btn-secondary">
@@ -217,6 +200,32 @@
               height="470"
             />
             <div class="knight-bottom-fade" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oath Section -->
+    <section class="oath" id="oath" style="--oath-scene: url('assets/oath-scene.webp')">
+      <div class="oath-slash" aria-hidden="true"></div>
+      <div class="container">
+        <div class="oath-panel" id="oath-panel">
+          <span class="section-kicker">THE OATH</span>
+          <h2 class="section-title">ARE YOU READY TO SWEAR?</h2>
+          <p class="oath-quote">&ldquo;By steel and by oath, I will not turn back at the gates of Corvus.&rdquo;</p>
+          <div class="oath-count" aria-live="polite">
+            <strong id="oath-number" hidden>0</strong>
+            <span id="oath-label" data-label="knights have taken the oath">Counting the knights&hellip;</span>
+          </div>
+          <div class="oath-progress" id="oath-progress" hidden>
+            <div class="oath-bar"><span id="oath-bar"></span></div>
+            <span id="oath-goal"></span>
+          </div>
+          <button type="button" class="btn-primary oath-button" id="oath-button">I SWEAR</button>
+          <p class="form-note" id="oath-message" role="status">One tap. No email, no sign-up.</p>
+          <div class="oath-after" id="oath-after" hidden>
+            <button type="button" class="btn-secondary" id="oath-share">CALL YOUR FRIENDS</button>
+            <a class="btn-secondary" href="https://www.instagram.com/equesstudi0/" target="_blank" rel="noopener noreferrer">FOLLOW THE ASCENT</a>
           </div>
         </div>
       </div>
@@ -540,7 +549,7 @@
           </details>
           <details class="card">
             <summary>How do I join the closed test?</summary>
-            <p>Use the form at the top of this page or write to <a href="mailto:equest.364@gmail.com">equest.364@gmail.com</a>. Closed test invites go out first.</p>
+            <p>Closed test invites will be announced on Instagram first: <a href="https://www.instagram.com/equesstudi0/" target="_blank" rel="noopener noreferrer">@equesstudi0</a>.</p>
           </details>
         </div>
       </div>

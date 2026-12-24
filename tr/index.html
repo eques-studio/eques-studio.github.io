@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Aksiyon Platform Oyunu</title>
-  <meta name="description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Kapalı teste katıl." />
+  <meta name="description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Yemin et, yükselişe katıl." />
   <meta name="theme-color" content="#0B0B0F" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://eques-studio.github.io/tr/" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:title" content="Divine Knight: Ascent of Wrath — Eques Studio" />
-  <meta property="og:description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Kapalı teste katıl." />
+  <meta property="og:description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Yemin et, yükselişe katıl." />
   <meta property="og:image" content="https://eques-studio.github.io/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -71,7 +71,7 @@
 
       <div class="nav-actions">
         <a href="../" class="lang-link" hreflang="en" lang="en" aria-label="English version">EN</a>
-        <a href="#notify" class="btn-cta-nav" id="nav-cta">KAPALI TESTE KATIL</a>
+        <a href="#oath" class="btn-cta-nav" id="nav-cta">YEMİN ET</a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false">
           <span></span>
           <span></span>
@@ -87,7 +87,7 @@
       <a href="#roadmap" class="mobile-link">YOL HARİTASI</a>
       <a href="#studio" class="mobile-link">STÜDYO</a>
       <a href="#contact" class="mobile-link">İLETİŞİM</a>
-      <a href="#notify" class="btn-cta-mobile">KAPALI TESTE KATIL</a>
+      <a href="#oath" class="btn-cta-mobile">YEMİN ET</a>
     </div>
   </header>
 
@@ -131,27 +131,10 @@
             </div>
           </div>
 
-          <form class="notify-form" id="notify" novalidate>
-            <div class="input-wrap">
-              <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M3 7l9 6 9-6"></path>
-              </svg>
-              <input
-                type="email"
-                id="notify-email"
-                placeholder="E-posta adresin"
-                aria-label="E-posta adresi"
-                autocomplete="email"
-                required
-              />
-            </div>
-            <button type="submit" class="btn-primary">E-POSTAYLA KATIL</button>
-          </form>
-
-          <p class="form-note" id="notify-feedback">
-            E-posta uygulaman hazır bir mesajla açılır, göndermen yeterli. Kapalı test davetleri ilk olarak gönderilecek.
-          </p>
+          <div class="oath-invite">
+            <a href="#oath" class="btn-primary">HAZIR MISIN? YEMİN ET</a>
+            <p class="form-note" id="oath-hero-count" hidden></p>
+          </div>
 
           <div class="hero-secondary-actions">
             <a href="#roadmap" class="btn-secondary">
@@ -176,6 +159,32 @@
               height="470"
             />
             <div class="knight-bottom-fade" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oath Section -->
+    <section class="oath" id="oath" style="--oath-scene: url('../assets/oath-scene.webp')">
+      <div class="oath-slash" aria-hidden="true"></div>
+      <div class="container">
+        <div class="oath-panel" id="oath-panel">
+          <span class="section-kicker">YEMİN</span>
+          <h2 class="section-title">YEMİNE HAZIR MISIN?</h2>
+          <p class="oath-quote">&ldquo;Çeliğim ve yeminim üzerine, Corvus&rsquo;un kapılarında geri dönmeyeceğim.&rdquo;</p>
+          <div class="oath-count" aria-live="polite">
+            <strong id="oath-number" hidden>0</strong>
+            <span id="oath-label" data-label="şövalye yemin etti">Şövalyeler sayılıyor&hellip;</span>
+          </div>
+          <div class="oath-progress" id="oath-progress" hidden>
+            <div class="oath-bar"><span id="oath-bar"></span></div>
+            <span id="oath-goal"></span>
+          </div>
+          <button type="button" class="btn-primary oath-button" id="oath-button">YEMİN EDİYORUM</button>
+          <p class="form-note" id="oath-message" role="status">Tek dokunuş. E-posta yok, kayıt yok.</p>
+          <div class="oath-after" id="oath-after" hidden>
+            <button type="button" class="btn-secondary" id="oath-share">ARKADAŞLARINI ÇAĞIR</button>
+            <a class="btn-secondary" href="https://www.instagram.com/equesstudi0/" target="_blank" rel="noopener noreferrer">YÜKSELİŞİ TAKİP ET</a>
           </div>
         </div>
       </div>
@@ -499,7 +508,7 @@
           </details>
           <details class="card">
             <summary>Kapalı teste nasıl katılırım?</summary>
-            <p>Sayfanın başındaki formu kullan ya da <a href="mailto:equest.364@gmail.com">equest.364@gmail.com</a> adresine yaz. Kapalı test davetleri ilk olarak gönderilecek.</p>
+            <p>Kapalı test duyurusunu ilk olarak Instagram&rsquo;dan yapacağız: <a href="https://www.instagram.com/equesstudi0/" target="_blank" rel="noopener noreferrer">@equesstudi0</a>.</p>
           </details>
         </div>
       </div>

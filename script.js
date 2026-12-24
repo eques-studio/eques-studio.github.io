@@ -19,57 +19,196 @@
     });
   }
 
-  // 2. Focus email field when clicking JOIN CLOSED TEST CTA
-  const navCta = document.getElementById("nav-cta");
-  const emailInput = document.getElementById("notify-email");
-  if (navCta && emailInput) {
-    navCta.addEventListener("click", function () {
-      setTimeout(function () {
-        emailInput.focus();
-      }, 350);
-    });
-  }
+  // 2. Oath counter: a shared, anonymous tally (no personal data is sent)
+  const oath = document.getElementById("oath");
+  if (oath) {
+    const isTurkish = document.documentElement.lang === "tr";
+    const API = "https://abacus.jasoncameron.dev/";
+    const COUNTER = "eques-studio/divine-knight-oath";
+    const STORE = "eques-oath-number";
+    const GOALS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+    const el = function (id) {
+      return document.getElementById("oath-" + id);
+    };
+    const text = isTurkish
+      ? {
+          first: "İlk yemini eden sen ol.",
+          offline: "Sayaca şu an ulaşılamıyor.",
+          goal: function (n) { return "Sıradaki sancak: " + n + " şövalye"; },
+          hero: function (n) { return n + " şövalye hazır. Sen de katıl."; },
+          done: function (n) { return "Yeminin kabul edildi. " + n + ". şövalyesin."; },
+          fail: "Yeminin sayılamadı. Birazdan tekrar dene.",
+          sending: "Yeminin kaydediliyor…",
+          sworn: "YEMİN EDİLDİ",
+          share: "Divine Knight: Ascent of Wrath için yemin ettim. Sen hazır mısın?",
+          copied: "Link kopyalandı. Arkadaşlarına gönder."
+        }
+      : {
+          first: "Be the first to take the oath.",
+          offline: "The counter can't be reached right now.",
+          goal: function (n) { return "Next banner: " + n + " knights"; },
+          hero: function (n) { return n + (n === "1" ? " knight is" : " knights are") + " ready. Join them."; },
+          done: function (n) { return "Your oath is sworn. You are knight #" + n + "."; },
+          fail: "Your oath could not be counted. Please try again shortly.",
+          sending: "Recording your oath…",
+          sworn: "OATH SWORN",
+          share: "I took the oath for Divine Knight: Ascent of Wrath. Are you ready?",
+          copied: "Link copied. Send it to your friends."
+        };
+    const calm =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const label = el("label").dataset.label;
+    let shown = 0;
+    let known = false;
 
-  // 3. Launch notify form: opens a prepared email to the studio (no server needed)
-  const notifyForm = document.getElementById("notify");
-  const feedback = document.getElementById("notify-feedback");
-  const isTurkish = document.documentElement.lang === "tr";
+    const format = function (n) {
+      return n.toLocaleString(isTurkish ? "tr-TR" : "en-US");
+    };
+    const saved = function () {
+      try {
+        return Number(localStorage.getItem(STORE)) || 0;
+      } catch (e) {
+        return 0;
+      }
+    };
 
-  if (notifyForm && emailInput && feedback) {
-    notifyForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const value = emailInput.value.trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    function show(total) {
+      // Never step backwards if an older reply arrives late
+      if (known && total < shown) return;
+      const from = shown;
+      shown = total;
+      known = true;
+      el("number").hidden = total === 0;
+      el("label").textContent =
+        total === 0
+          ? text.first
+          : !isTurkish && total === 1
+            ? "knight has taken the oath"
+            : label;
+      el("hero-count").hidden = total === 0;
+      el("hero-count").textContent = text.hero(format(total));
 
-      if (!emailPattern.test(value)) {
-        feedback.textContent = isTurkish
-          ? "Lütfen geçerli bir e-posta adresi yaz."
-          : "Please enter a valid email address.";
-        feedback.className = "form-note error";
-        emailInput.focus();
-        return;
+      const goal = GOALS.find(function (g) { return g > total; });
+      el("progress").hidden = !goal;
+      if (goal) {
+        el("goal").textContent = text.goal(format(goal));
+        el("bar").style.width = Math.max(2, (total / goal) * 100) + "%";
       }
 
-      const subject = "Closed Test / Launch signup";
-      const body =
-        "Hi Eques Studio,\n\nPlease add me to the Divine Knight: Ascent of Wrath closed test and launch list.\n\nMy email: " +
-        value;
-      window.location.href =
-        "mailto:equest.364@gmail.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
+      if (calm || total === from) {
+        el("number").textContent = format(total);
+        return;
+      }
+      const start = performance.now();
+      (function roll(now) {
+        const t = Math.min(1, Math.max(0, (now - start) / 900));
+        if (shown !== total) return;
+        el("number").textContent = format(
+          Math.round(from + (total - from) * (1 - Math.pow(1 - t, 3)))
+        );
+        if (t < 1) requestAnimationFrame(roll);
+      })(start);
+    }
 
-      feedback.textContent =
-        isTurkish
-        ? "Tamamlamak için e-posta uygulamanda gönder'e bas. Açılmadıysa equest.364@gmail.com adresine yaz."
-        : "Press send in your email app to finish. Nothing opened? Write to equest.364@gmail.com.";
-      feedback.className = "form-note success";
-      emailInput.value = "";
+    function call(action) {
+      const abort = new AbortController();
+      const timer = setTimeout(function () { abort.abort(); }, 10000);
+      return fetch(API + action + "/" + COUNTER, {
+        signal: abort.signal,
+        cache: "no-store",
+        referrerPolicy: "no-referrer"
+      })
+        .then(function (r) {
+          if (action === "get" && r.status === 404) return { value: 0 };
+          if (!r.ok) throw new Error("Counter replied " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (typeof data.value !== "number") throw new Error("Bad counter reply");
+          return data.value;
+        })
+        .finally(function () { clearTimeout(timer); });
+    }
+
+    function refresh() {
+      call("get").then(show).catch(function () {
+        if (!known) el("label").textContent = text.offline;
+      });
+    }
+
+    function markSworn(number) {
+      oath.classList.add("is-sworn");
+      el("button").disabled = true;
+      el("button").textContent = text.sworn;
+      el("message").textContent = text.done(format(number));
+      el("after").hidden = false;
+    }
+
+    function celebrate() {
+      if (calm) return;
+      oath.classList.add("is-striking");
+      setTimeout(function () { oath.classList.remove("is-striking"); }, 1100);
+      const box = el("button").getBoundingClientRect();
+      const home = oath.getBoundingClientRect();
+      for (let i = 0; i < 36; i++) {
+        const spark = document.createElement("i");
+        const angle = Math.random() * Math.PI * 2;
+        const reach = 90 + Math.random() * 230;
+        spark.className = "oath-spark";
+        spark.style.left = box.left - home.left + box.width / 2 + "px";
+        spark.style.top = box.top - home.top + box.height / 2 + "px";
+        spark.style.setProperty("--x", Math.cos(angle) * reach + "px");
+        spark.style.setProperty("--y", Math.sin(angle) * reach - 60 + "px");
+        spark.style.animationDelay = Math.random() * 0.12 + "s";
+        oath.appendChild(spark);
+        setTimeout(function () { spark.remove(); }, 1500);
+      }
+    }
+
+    el("button").addEventListener("click", function () {
+      if (saved()) return markSworn(saved());
+      el("button").disabled = true;
+      el("message").textContent = text.sending;
+      call("hit")
+        .then(function (number) {
+          try {
+            localStorage.setItem(STORE, String(number));
+          } catch (e) {
+            // Private browsing: the oath still counts, it just isn't remembered
+          }
+          celebrate();
+          show(number);
+          markSworn(number);
+        })
+        .catch(function () {
+          el("button").disabled = false;
+          el("message").textContent = text.fail;
+        });
     });
+
+    el("share").addEventListener("click", function () {
+      const url = location.origin + location.pathname;
+      if (navigator.share) {
+        navigator.share({ text: text.share, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text.share + " " + url).then(
+          function () { el("message").textContent = text.copied; },
+          function () { el("message").textContent = url; }
+        );
+      } else {
+        el("message").textContent = url;
+      }
+    });
+
+    if (saved()) markSworn(saved());
+    refresh();
+    setInterval(function () {
+      if (!document.hidden) refresh();
+    }, 30000);
   }
 
-  // 4. Subtle floating ember particles
+  // 3. Subtle floating ember particles
   const canvas = document.getElementById("ember-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
