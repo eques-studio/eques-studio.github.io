@@ -952,6 +952,10 @@ body {
 }
 
 /* Oath */
+.oath-invite {
+  margin-bottom: 1rem;
+}
+
 .oath-invite .btn-primary {
   display: inline-flex;
   align-items: center;
