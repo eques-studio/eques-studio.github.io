@@ -1555,17 +1555,19 @@ body {
   will-change: transform;
 }
 
-/* The ledge Elian stands on */
+/* The ground Elian stands on, cut from the key art and lined up with his feet */
 .hero-visual {
   align-self: end;
 }
 
-.knight-ledge {
+.hero-ground {
   position: absolute;
-  top: 92.5%;
-  left: -34%;
-  width: 168%;
-  height: 190px;
+  top: 72.04%;
+  left: -81.55%;
+  width: 294.68%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
 }
 
 .knight-live {
