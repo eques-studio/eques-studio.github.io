@@ -1444,3 +1444,42 @@ body {
     display: flex;
   }
 }
+
+/* Work in progress shots at the end of the roadmap */
+.wip-shots {
+  max-width: 560px;
+  margin: 2.5rem auto 0;
+  text-align: center;
+}
+
+.wip-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.wip-row a {
+  display: block;
+  border-radius: 6px;
+}
+
+.wip-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.wip-row a:hover img,
+.wip-row a:focus-visible img {
+  border-color: var(--gold);
+}
+
+.wip-shots figcaption {
+  margin-top: 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
