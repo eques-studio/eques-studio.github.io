@@ -128,7 +128,7 @@
 
   // 4. Things arrive as they are scrolled to
   const arrivals = all(
-    ".section-header, .card:not(.roadmap-card), .roadmap-item, .banner, .elian-visual img, .elian-text, .gallery-grid img, .wip-shots"
+    ".section-header, .card:not(.roadmap-card), .roadmap-item, .banner, .elian-visual, .elian-text, .gallery-grid img, .wip-shots"
   );
   const arrive = new IntersectionObserver(
     function (entries) {
@@ -161,7 +161,164 @@
     });
   }
 
-  // 6. Hero
+  // 6. Elian's portrait: cloak hem sways, torch light slides over the armor,
+  // and a glint runs down the sword
+  (function () {
+    const stage = document.querySelector("#elian");
+    const img = stage && stage.querySelector(".elian-visual img");
+    if (!img) return;
+    const W = 498;
+    const H = 1100;
+    const PAD = 22; // room for the cloak to swing past the drawing's edge
+    const TOP = 616;
+    const END = 920;
+    const RIGHT = 392;
+    // The cloak's inner edge on the left follows the sword, then the leg
+    const inner = function (y) {
+      return Math.round(Math.min(138, 94 + (y - 600) * 0.36));
+    };
+    const layer = function () {
+      const c = document.createElement("canvas");
+      c.width = W + PAD * 2;
+      c.height = H;
+      return c;
+    };
+    const view = layer();
+    const body = layer();
+    const light = layer();
+    const v = view.getContext("2d");
+    const l = light.getContext("2d");
+    if (!v || !l) return;
+    view.className = "elian-live";
+    view.setAttribute("aria-hidden", "true");
+
+    let on = false;
+    let ready = false;
+    let before = 0;
+    let shineAt = 0;
+    let target = null;
+    let lx = W / 2;
+    let ly = 300;
+
+    function draw(now) {
+      const t = now / 1000;
+      const dt = Math.min(0.05, (now - before) / 1000);
+      before = now;
+      v.clearRect(0, 0, view.width, H);
+      v.drawImage(body, 0, 0);
+      for (let y = TOP; y < END; y++) {
+        const loose = Math.pow((y - TOP) / (END - TOP), 1.3);
+        const a = inner(y);
+        const wind = loose * (7 * Math.sin(t * 1.7 - y * 0.012) + 3.5 * Math.sin(t * 2.9 - y * 0.021));
+        const wind2 = loose * (7 * Math.sin(t * 1.7 - y * 0.012 + 0.9) + 3.5 * Math.sin(t * 2.6 - y * 0.02));
+        v.drawImage(img, 0, y, a, 1, PAD + wind, y, a - wind, 1);
+        v.drawImage(img, RIGHT, y, W - RIGHT, 1, PAD + RIGHT, y, W - RIGHT + wind2, 1);
+      }
+
+      // Torch: follows the pointer, wanders by itself when there is none
+      const goal = target || {
+        x: W / 2 + Math.sin(t * 0.55) * 210,
+        y: 380 + Math.sin(t * 0.37) * 260
+      };
+      const ease = Math.min(1, dt * 3.5);
+      lx += (goal.x - lx) * ease;
+      ly += (goal.y - ly) * ease;
+      const flicker = 0.85 + 0.09 * Math.sin(t * 9) + 0.06 * Math.sin(t * 23);
+      const glow = l.createRadialGradient(lx + PAD, ly, 0, lx + PAD, ly, 290);
+      glow.addColorStop(0, "rgba(255,178,92," + 0.85 * flicker + ")");
+      glow.addColorStop(0.5, "rgba(240,120,50," + 0.38 * flicker + ")");
+      glow.addColorStop(1, "rgba(230,80,40,0)");
+      l.globalCompositeOperation = "source-over";
+      l.clearRect(0, 0, light.width, H);
+      l.fillStyle = glow;
+      l.fillRect(0, 0, light.width, H);
+      l.globalCompositeOperation = "destination-in";
+      l.drawImage(view, 0, 0);
+      v.globalCompositeOperation = "overlay";
+      v.drawImage(light, 0, 0);
+      v.globalCompositeOperation = "source-over";
+
+      const g = (now - shineAt) / 800;
+      if (g > 1.6) shineAt = now + 4500 + Math.random() * 3500;
+      if (g < 0) return;
+      const at = function (p) {
+        return [PAD + 108 + 188 * p, 580 + 423 * p];
+      };
+      if (g < 1) {
+        const p = at(g);
+        const shine = v.createRadialGradient(p[0], p[1], 0, p[0], p[1], 58);
+        shine.addColorStop(0, "rgba(255,255,255,1)");
+        shine.addColorStop(1, "rgba(255,236,190,0)");
+        const from = at(Math.max(0, g - 0.15));
+        const to = at(Math.min(1, g + 0.15));
+        v.globalCompositeOperation = "source-atop";
+        v.strokeStyle = shine;
+        v.lineWidth = 17;
+        v.beginPath();
+        v.moveTo(from[0], from[1]);
+        v.lineTo(to[0], to[1]);
+        v.stroke();
+        v.globalCompositeOperation = "source-over";
+      } else {
+        const tip = at(1);
+        const size = Math.sin(((g - 1) / 0.6) * Math.PI) * 30;
+        v.fillStyle = "#fffaf0";
+        v.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const k = i % 2 ? size * 0.1 : i % 4 ? size * 0.55 : size;
+          v.lineTo(tip[0] + Math.sin((i * Math.PI) / 4) * k, tip[1] - Math.cos((i * Math.PI) / 4) * k);
+        }
+        v.fill();
+      }
+    }
+    function frameLoop(now) {
+      if (!on || !ready) return;
+      draw(now);
+      requestAnimationFrame(frameLoop);
+    }
+    function start() {
+      if (ready) return;
+      ready = true;
+      // Everything except the loose cloak is drawn once
+      const b = body.getContext("2d");
+      b.drawImage(img, PAD, 0);
+      b.clearRect(PAD + RIGHT, TOP, W, END - TOP);
+      for (let y = TOP; y < END; y++) b.clearRect(0, y, PAD + inner(y), 1);
+      const figure = document.createElement("div");
+      figure.className = "elian-figure";
+      img.replaceWith(figure);
+      figure.append(img, view);
+      shineAt = performance.now() + 1200;
+      draw(performance.now());
+      figure.classList.add("is-live");
+      requestAnimationFrame(frameLoop);
+    }
+    if (img.complete && img.naturalWidth) start();
+    else img.addEventListener("load", start);
+
+    if (canHover) {
+      stage.addEventListener("pointermove", function (e) {
+        const box = view.getBoundingClientRect();
+        const scale = view.width / box.width;
+        target = {
+          x: Math.max(-60, Math.min(W + 60, (e.clientX - box.left) * scale - PAD)),
+          y: (e.clientY - box.top) * scale
+        };
+      });
+      stage.addEventListener("pointerleave", function () { target = null; });
+    }
+    new IntersectionObserver(function (entries) {
+      const seen = entries[entries.length - 1].isIntersecting;
+      if (seen === on) return;
+      on = seen;
+      if (on) {
+        before = performance.now();
+        requestAnimationFrame(frameLoop);
+      }
+    }).observe(stage);
+  })();
+
+  // 7. Hero
   const hero = document.querySelector(".hero");
   const frame = document.querySelector(".knight-frame");
   const knight = document.querySelector(".knight-img");

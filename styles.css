@@ -1589,6 +1589,45 @@ body {
   animation: aura-breathe 5s ease-in-out infinite;
 }
 
+/* Elian's portrait */
+.elian-visual {
+  position: relative;
+  background: none;
+}
+
+.elian-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, rgba(193, 18, 31, 0.38), transparent);
+  animation: aura-breathe 5s ease-in-out infinite;
+}
+
+.elian-visual img {
+  position: relative;
+}
+
+.elian-figure {
+  position: relative;
+}
+
+.elian-figure img {
+  display: block;
+}
+
+.elian-figure.is-live img {
+  opacity: 0;
+}
+
+/* 22px of swing room on each side of the 498px drawing */
+.elian-live {
+  position: absolute;
+  top: 0;
+  left: -4.418%;
+  width: 108.836%;
+  height: 100%;
+}
+
 /* The title is cut into view, then WRATH catches fire */
 .title-top,
 .title-bottom {
@@ -1888,6 +1927,7 @@ body {
   }
 
   .hero-fog,
+  .elian-visual::before,
   .knight-aura-crimson,
   .title-top,
   .title-bottom,
