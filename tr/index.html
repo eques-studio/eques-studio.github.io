@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=dfa9af23" />
+  <link rel="stylesheet" href="../styles.css?v=510b536d" />
 
   <script type="application/ld+json">
 {
@@ -94,6 +94,10 @@
   <main>
     <!-- Hero Section -->
     <section class="hero" id="home">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <canvas class="hero-crows" aria-hidden="true"></canvas>
+      <div class="hero-fog" aria-hidden="true"></div>
+      <div class="hero-fog hero-fog-front" aria-hidden="true"></div>
       <div class="hero-glow-left" aria-hidden="true"></div>
       <div class="hero-glow-right" aria-hidden="true"></div>
 
@@ -150,6 +154,11 @@
           <div class="knight-aura-crimson" aria-hidden="true"></div>
           <div class="knight-aura-gold" aria-hidden="true"></div>
           <div class="knight-frame">
+            <svg class="knight-ledge" viewBox="0 0 740 190" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="#0B0B0F" d="M0 190 L0 112 L46 98 L78 103 L120 74 L158 70 L186 46 L228 39 L252 18 L298 12 L322 4 L372 8 L398 13 L446 9 L502 20 L520 38 L556 44 L588 72 L628 78 L660 104 L704 110 L740 130 L740 190 Z" />
+              <path fill="none" stroke="#5B6A80" stroke-opacity=".55" stroke-width="1.5" d="M120 74 L158 70 L186 46 L228 39 L252 18 L298 12 L322 4 L372 8 L398 13 L446 9 L502 20 L520 38 L556 44 L588 72 L628 78" />
+              <path fill="#171922" d="M252 18 L298 12 L322 4 L372 8 L398 13 L446 9 L502 20 L470 30 L418 26 L380 36 L330 24 L290 34 Z M186 46 L228 39 L246 58 L206 70 Z M520 38 L556 44 L566 66 L530 60 Z" />
+            </svg>
             <img
               src="../assets/knight-hero.png"
               alt="Divine Knight: Ascent of Wrath kahramanı, gümüş zırhı ve kırmızı peleriniyle elinde kılıç tutuyor"
@@ -590,6 +599,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=a5732a6a"></script>
+  <script src="../script.js?v=d6dc8227"></script>
+  <script src="../effects.js?v=9439a9c2"></script>
 </body>
 </html>

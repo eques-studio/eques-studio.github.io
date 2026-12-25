@@ -1483,3 +1483,416 @@ body {
   font-size: 0.85rem;
   font-style: italic;
 }
+
+/* ==========================================================================
+   Effects (works together with effects.js)
+   ========================================================================== */
+
+/* Embers float over section backgrounds but stay under the text */
+#ember-canvas {
+  z-index: 1;
+}
+
+/* Hero: night over Corvus */
+.hero-sky,
+.hero-crows,
+.hero-fog,
+.hero-strike {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-sky {
+  inset: -30px -30px -10px;
+  background: url("assets/divine-knight-night-sky.webp") 50% 46% / cover no-repeat;
+  opacity: 0.62;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.3) 38%, #000 66%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.3) 38%, #000 66%);
+}
+
+.hero-crows,
+.hero-strike {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-strike {
+  z-index: 3;
+}
+
+.hero-fog {
+  left: -30%;
+  bottom: -70px;
+  width: 160%;
+  height: 300px;
+  background:
+    radial-gradient(28% 50% at 22% 70%, rgba(120, 140, 165, 0.22), transparent),
+    radial-gradient(24% 42% at 52% 62%, rgba(120, 140, 165, 0.17), transparent),
+    radial-gradient(30% 52% at 80% 72%, rgba(120, 140, 165, 0.24), transparent);
+  animation: fog-drift 26s ease-in-out infinite alternate;
+}
+
+.hero-fog-front {
+  z-index: 2;
+  bottom: -110px;
+  opacity: 0.75;
+  animation-duration: 17s;
+  animation-direction: alternate-reverse;
+}
+
+/* The hero melts into the next section */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 130px;
+  background: linear-gradient(0deg, var(--bg-obsidian), transparent);
+  pointer-events: none;
+}
+
+.knight-frame {
+  will-change: transform;
+}
+
+/* The ledge Elian stands on */
+.hero-visual {
+  align-self: end;
+}
+
+.knight-ledge {
+  position: absolute;
+  top: 92.5%;
+  left: -34%;
+  width: 168%;
+  height: 190px;
+}
+
+.knight-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.is-live .knight-img {
+  opacity: 0;
+}
+
+.knight-bottom-fade {
+  display: none;
+}
+
+.knight-aura-crimson {
+  animation: aura-breathe 5s ease-in-out infinite;
+}
+
+/* The title is cut into view, then WRATH catches fire */
+.title-top,
+.title-bottom {
+  position: relative;
+  width: fit-content;
+  animation: title-cut 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.1s backwards;
+}
+
+.title-bottom {
+  animation-delay: 0.35s;
+}
+
+.title-top::after,
+.title-bottom::after {
+  content: "";
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  left: 0;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 22px 6px rgba(229, 199, 107, 0.8);
+  opacity: 0;
+  transform: skewX(-14deg);
+  animation: title-blade 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.1s;
+}
+
+.title-bottom::after {
+  animation-delay: 0.35s;
+}
+
+.wrath-text {
+  animation: wrath-burn 3.4s ease-in-out 1.2s infinite;
+}
+
+/* Buttons: light passes over the steel */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.65) 50%, transparent 62%);
+  transform: translateX(-110%);
+}
+
+.btn-primary:hover::after,
+.btn-primary:focus-visible::after {
+  transform: translateX(110%);
+  transition: transform 0.6s ease;
+}
+
+.btn-primary:disabled::after {
+  display: none;
+}
+
+/* Menu: mark the section on screen */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.14em;
+  bottom: -7px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson-bright), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.nav-link[aria-current] {
+  color: var(--gold-soft);
+}
+
+.nav-link[aria-current]::after {
+  transform: none;
+}
+
+/* Arriving on scroll */
+.fx-wait {
+  opacity: 0;
+}
+
+.fx-in {
+  animation: arrive 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.banner.fx-in,
+.gallery-grid .fx-in {
+  animation-name: unveil;
+}
+
+/* Cards lit by a torch */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    background:
+      radial-gradient(260px circle at var(--mx, 50%) var(--my, 0), rgba(236, 150, 62, 0.2), transparent),
+      var(--bg-card);
+  }
+
+  .banner img {
+    transition: transform 0.6s ease;
+  }
+
+  .banner:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Roadmap trail */
+.roadmap-trail {
+  position: absolute;
+  top: 42px;
+  bottom: 42px;
+  left: 27px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.roadmap-trail span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, var(--gold), var(--crimson-bright));
+  box-shadow: 0 0 12px rgba(230, 57, 70, 0.6);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.phase-num {
+  position: relative;
+}
+
+.roadmap-item.is-done .phase-num {
+  background: #221e14;
+}
+
+.roadmap-item.is-active .phase-num {
+  background: #421219;
+  animation: phase-pulse 2.6s ease-in-out infinite;
+}
+
+/* Gallery viewer */
+.gallery-grid img {
+  transition: border-color 0.25s ease, filter 0.25s ease;
+}
+
+.gallery-grid img[role="button"] {
+  cursor: zoom-in;
+}
+
+.gallery-grid img[role="button"]:hover,
+.gallery-grid img[role="button"]:focus-visible {
+  border-color: var(--gold);
+  filter: brightness(1.18);
+}
+
+.viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.viewer::backdrop {
+  background: rgba(5, 5, 8, 0.93);
+}
+
+.viewer img {
+  display: block;
+  width: min(1280px, 100vw - 9rem);
+  max-height: 86vh;
+  object-fit: contain;
+}
+
+.viewer button {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 6px;
+  background: rgba(20, 20, 28, 0.85);
+  color: var(--gold-soft);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewer button:hover,
+.viewer button:focus-visible {
+  border-color: var(--gold);
+  background: #2a2417;
+}
+
+.viewer-prev {
+  left: 0.8rem;
+  top: calc(50% - 24px);
+}
+
+.viewer-next {
+  right: 0.8rem;
+  top: calc(50% - 24px);
+}
+
+.viewer-close {
+  right: 0.8rem;
+  top: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .viewer img {
+    width: 100vw;
+  }
+
+  .viewer-prev,
+  .viewer-next {
+    top: auto;
+    bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-sky {
+    opacity: 0.5;
+    background-position: 66% 50%;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35) 45%, #000 75%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35) 45%, #000 75%);
+  }
+
+  .title-top,
+  .title-bottom {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .roadmap-trail {
+    display: none;
+  }
+}
+
+@keyframes fog-drift {
+  from { transform: translateX(-7%); }
+  to { transform: translateX(7%); }
+}
+
+@keyframes aura-breathe {
+  50% { opacity: 0.6; }
+}
+
+@keyframes title-cut {
+  from { clip-path: inset(-30% 100% -30% -5%); }
+  to { clip-path: inset(-30% -5% -30% -5%); }
+}
+
+@keyframes title-blade {
+  0% { left: 0; opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes wrath-burn {
+  0%, 100% { text-shadow: 0 0 28px rgba(230, 57, 70, 0.55); }
+  45% { text-shadow: 0 0 14px rgba(255, 120, 70, 0.7), 0 -4px 40px rgba(230, 57, 70, 0.95); }
+  60% { text-shadow: 0 0 20px rgba(230, 57, 70, 0.6); }
+  75% { text-shadow: 0 0 12px rgba(255, 120, 70, 0.6), 0 -6px 46px rgba(230, 57, 70, 0.9); }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(26px); }
+}
+
+@keyframes unveil {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes phase-pulse {
+  50% { box-shadow: 0 0 30px 4px rgba(230, 57, 70, 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-fog,
+  .knight-aura-crimson,
+  .title-top,
+  .title-bottom,
+  .title-top::after,
+  .title-bottom::after,
+  .wrath-text,
+  .roadmap-item.is-active .phase-num {
+    animation: none;
+  }
+}

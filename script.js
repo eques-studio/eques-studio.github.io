@@ -268,6 +268,7 @@
       y: randomY ? Math.random() * height : height + Math.random() * 40,
       radius: 0.8 + Math.random() * 1.9,
       speedY: 0.25 + Math.random() * 0.55,
+      age: Math.random() * 6,
       drift: (Math.random() - 0.5) * 0.35,
       alpha: 0.18 + Math.random() * 0.45,
       color: isGold ? "212, 175, 55" : "230, 57, 70"
@@ -290,9 +291,17 @@
         embers[i] = createEmber(false);
         continue;
       }
+      // Flicker like a real ember, with a soft glow around the core
+      e.age += 0.03;
+      e.x += Math.sin(e.age) * 0.25;
+      const alpha = e.alpha * (0.75 + 0.25 * Math.sin(e.age * 2.3));
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.radius * 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(" + e.color + ", " + alpha * 0.16 + ")";
+      ctx.fill();
       ctx.beginPath();
       ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(" + e.color + ", " + e.alpha + ")";
+      ctx.fillStyle = "rgba(" + e.color + ", " + alpha + ")";
       ctx.fill();
     }
     requestAnimationFrame(tick);
