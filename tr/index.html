@@ -2,6 +2,20 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Visitor's language: Turkish browsers get /tr/, everyone else English. A manual TR/EN choice wins.
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem("eques-lang"); } catch (e) {}
+      var languages = navigator.languages || [navigator.language || ""];
+      var wanted = choice || (/^tr\b/i.test(languages[0] || "") ? "tr" : "en");
+      var fromThisSite = document.referrer.indexOf(location.origin + "/") === 0;
+      var isBot = /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|inspectiontool/i.test(navigator.userAgent);
+      if (wanted === "en" && !fromThisSite && !isBot) {
+        location.replace("../" + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Aksiyon Platform Oyunu</title>
   <meta name="description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Yemin et, yükselişe katıl." />
@@ -328,7 +342,7 @@
           </article>
           <article class="card">
             <h3>Blok ve Savuşturma</h3>
-            <p>Hayatta kalmak için gardını al ya da tam zamanında yapıp darbeyi savuştur.</p>
+            <p>Hayatta kalmak için gardını al ya da tam zamanında davranıp darbeyi savuştur.</p>
           </article>
           <article class="card">
             <h3>Atılma</h3>
@@ -595,7 +609,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=d6dc8227"></script>
+  <script src="../script.js?v=0c422888"></script>
   <script src="../effects.js?v=c1b2d85f"></script>
 </body>
 </html>

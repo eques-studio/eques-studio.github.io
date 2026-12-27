@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Visitor's language: Turkish browsers get /tr/, everyone else English. A manual TR/EN choice wins.
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem("eques-lang"); } catch (e) {}
+      var languages = navigator.languages || [navigator.language || ""];
+      var wanted = choice || (/^tr\b/i.test(languages[0] || "") ? "tr" : "en");
+      var fromThisSite = document.referrer.indexOf(location.origin + "/") === 0;
+      var isBot = /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|inspectiontool/i.test(navigator.userAgent);
+      if (wanted === "tr" && !fromThisSite && !isBot) {
+        location.replace("tr/" + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Action Platformer</title>
   <meta name="description" content="Divine Knight: Ascent of Wrath is an upcoming 2D dark-fantasy action platformer by Eques Studio for Android and Windows PC. Take the oath and join the ascent." />
@@ -636,7 +650,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=d6dc8227"></script>
+  <script src="script.js?v=0c422888"></script>
   <script src="effects.js?v=c1b2d85f"></script>
 </body>
 </html>

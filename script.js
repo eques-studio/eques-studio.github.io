@@ -19,6 +19,15 @@
     });
   }
 
+  // Remember a manual TR/EN choice for the next visit
+  document.querySelectorAll(".lang-link").forEach(function (link) {
+    link.addEventListener("click", function () {
+      try {
+        localStorage.setItem("eques-lang", link.getAttribute("hreflang"));
+      } catch (e) {}
+    });
+  });
+
   // 2. Oath counter: a shared, anonymous tally (no personal data is sent)
   const oath = document.getElementById("oath");
   if (oath) {
