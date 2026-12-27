@@ -340,9 +340,19 @@
     play();
   });
 
-  if (!("IntersectionObserver" in window)) { play(); return; }
+  let onScreen = false;
+  // Start loading early, so a slow connection has a head start
+  video.preload = "auto";
+  // The browser may pause it on its own (tab switch, power saving): resume if still on screen
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && onScreen) play();
+  });
+
+  if (!("IntersectionObserver" in window)) { onScreen = true; play(); return; }
   new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) play();
+    // Only the newest entry is current: a fast scroll can queue several
+    onScreen = entries[entries.length - 1].isIntersecting;
+    if (onScreen) play();
     else video.pause();
-  }, { threshold: 0.4 }).observe(video);
+  }, { threshold: 0.15 }).observe(video);
 })();
