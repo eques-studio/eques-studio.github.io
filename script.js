@@ -318,3 +318,31 @@
 
   requestAnimationFrame(tick);
 })();
+
+// Gameplay clip: plays only while on screen; muted until the visitor asks for sound
+(function () {
+  const video = document.querySelector(".clip-video");
+  const button = document.querySelector(".clip-sound");
+  if (!video || !button) return;
+
+  function setMuted(muted) {
+    video.muted = muted;
+    button.textContent = muted ? "\uD83D\uDD07" : "\uD83D\uDD0A";
+    const text = muted ? button.dataset.on : button.dataset.off;
+    button.setAttribute("aria-label", text);
+    button.title = text;
+  }
+  function play() { video.play().catch(function () {}); }
+
+  setMuted(true);
+  button.addEventListener("click", function () {
+    setMuted(!video.muted);
+    play();
+  });
+
+  if (!("IntersectionObserver" in window)) { play(); return; }
+  new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) play();
+    else video.pause();
+  }, { threshold: 0.4 }).observe(video);
+})();

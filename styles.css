@@ -1938,3 +1938,11 @@ body {
     animation: none;
   }
 }
+
+/* Gameplay clip: kept small on purpose, no controls or full screen */
+.clip { margin: 0 auto 2rem; max-width: 534px; }
+.clip-row { display: flex; align-items: flex-end; gap: 10px; }
+.clip-video { flex: 1; min-width: 0; max-width: 480px; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--border-subtle); border-radius: 10px; pointer-events: none; }
+.clip-sound { width: 44px; height: 44px; flex: none; cursor: pointer; font-size: 1.15rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; }
+.clip-sound:hover, .clip-sound:focus-visible { border-color: var(--border-hover); }
+.clip figcaption { margin-top: 0.7rem; text-align: center; color: var(--text-muted); font-size: 0.74rem; letter-spacing: 0.18em; }
