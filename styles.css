@@ -1999,3 +1999,22 @@ body {
 .story-block[open] .story-body {
   margin-top: 1.25rem;
 }
+
+/* Call-to-action rows on the detail pages */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.cta-row .btn-primary,
+.cta-row .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  height: auto;
+  padding: 0.85rem 1.45rem;
+}
