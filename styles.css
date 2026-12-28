@@ -1965,3 +1965,37 @@ body {
   color: var(--text-muted);
   line-height: 1.8;
 }
+
+.story-block summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.story-block summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-block summary::after {
+  content: "▼";
+  font-size: 0.7rem;
+  transition: transform 0.25s ease;
+}
+
+.story-block[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.story-block[open] .story-body {
+  margin-top: 1.25rem;
+}
