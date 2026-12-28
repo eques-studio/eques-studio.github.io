@@ -25,6 +25,18 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://equesstudio.com/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://equesstudio.com/press.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://equesstudio.com/tr/basin.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://equesstudio.com/tr/basin.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://equesstudio.com/press.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://equesstudio.com/tr/basin.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://equesstudio.com/privacy-policy.html</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
