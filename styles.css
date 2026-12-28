@@ -1879,6 +1879,12 @@ body {
   .roadmap-trail {
     display: none;
   }
+
+  /* Keep the status badge on its own line so every card looks the same */
+  .roadmap-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @keyframes fog-drift {
