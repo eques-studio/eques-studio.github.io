@@ -45,64 +45,81 @@
   <link rel="stylesheet" href="styles.css?v=f6bdbede" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://equesstudio.com/#studio",
-        "name": "Eques Studio",
-        "url": "https://equesstudio.com/",
-        "logo": "https://equesstudio.com/assets/eques-crest.png",
-        "email": "equest.364@gmail.com",
-        "description": "Independent three-person game studio building atmospheric action games for Android and Windows.",
-        "sameAs": [
-          "https://www.instagram.com/equesstudio_/"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://equesstudio.com/#website",
-        "name": "Eques Studio",
-        "url": "https://equesstudio.com/",
-        "inLanguage": "en",
-        "publisher": {
-          "@id": "https://equesstudio.com/#studio"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://equesstudio.com/#studio",
+      "name": "Eques Studio",
+      "url": "https://equesstudio.com/",
+      "logo": "https://equesstudio.com/assets/eques-crest.png",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Muhammet Ali Göksel",
+          "jobTitle": "Graphic & Level Designer, Narrative Writer"
+        },
+        {
+          "@type": "Person",
+          "name": "Kadir İnce",
+          "jobTitle": "Developer & Project Manager"
+        },
+        {
+          "@type": "Person",
+          "name": "Emir Günç",
+          "jobTitle": "Game Programmer"
         }
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://equesstudio.com/#game",
-        "name": "Divine Knight: Ascent of Wrath",
-        "alternateName": "Divine Knight",
-        "url": "https://equesstudio.com/",
-        "image": "https://equesstudio.com/assets/og-image.jpg",
-        "description": "An upcoming 2D dark-fantasy action platformer built around tight melee combat, parries and multi-phase boss fights.",
-        "genre": [
-          "Action",
-          "Platformer",
-          "Dark fantasy"
-        ],
-        "gamePlatform": [
-          "Android",
-          "Windows PC"
-        ],
-        "operatingSystem": "Android, Windows",
-        "applicationCategory": "GameApplication",
-        "character": {
+      ],
+      "email": "equest.364@gmail.com",
+      "description": "Independent three-person game studio building atmospheric action games for Android and Windows.",
+      "sameAs": [
+        "https://www.instagram.com/equesstudio_/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://equesstudio.com/#website",
+      "name": "Eques Studio",
+      "url": "https://equesstudio.com/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://equesstudio.com/#studio"
+      }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://equesstudio.com/#game",
+      "name": "Divine Knight: Ascent of Wrath",
+      "alternateName": "Divine Knight",
+      "url": "https://equesstudio.com/",
+      "image": "https://equesstudio.com/assets/og-image.jpg",
+      "description": "An upcoming 2D dark-fantasy action platformer built around tight melee combat, parries and multi-phase boss fights.",
+      "genre": [
+        "Action",
+        "Platformer",
+        "Dark fantasy"
+      ],
+      "gamePlatform": [
+        "Android",
+        "Windows PC"
+      ],
+      "operatingSystem": "Android, Windows",
+      "applicationCategory": "GameApplication",
+      "character": {
         "@type": "Person",
         "name": "Elian Lethe"
       },
       "creativeWorkStatus": "In development",
-        "author": {
-          "@id": "https://equesstudio.com/#studio"
-        },
-        "publisher": {
-          "@id": "https://equesstudio.com/#studio"
-        }
+      "author": {
+        "@id": "https://equesstudio.com/#studio"
+      },
+      "publisher": {
+        "@id": "https://equesstudio.com/#studio"
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -328,7 +345,7 @@
             <p class="team-desc">
               Divine Knight: Ascent of Wrath, a 2D dark-fantasy action platformer for Android and Windows.
             </p>
-            <a href="#divine-knight" class="btn-secondary">See the game</a>
+            <a href="divine-knight.html" class="btn-secondary">See the game</a>
           </article>
         </div>
       </div>

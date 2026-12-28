@@ -2,20 +2,6 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <script>
-    // Visitor's language: Turkish browsers get /tr/, everyone else English. A manual TR/EN choice wins.
-    (function () {
-      var choice = null;
-      try { choice = localStorage.getItem("eques-lang"); } catch (e) {}
-      var languages = navigator.languages || [navigator.language || ""];
-      var wanted = choice || (/^tr\b/i.test(languages[0] || "") ? "tr" : "en");
-      var fromThisSite = document.referrer.indexOf(location.origin + "/") === 0;
-      var isBot = /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|inspectiontool/i.test(navigator.userAgent);
-      if (wanted === "en" && !fromThisSite && !isBot) {
-        location.replace("../" + location.search + location.hash);
-      }
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eques Studio — Divine Knight: Ascent of Wrath | 2D Aksiyon Platform Oyunu</title>
   <meta name="description" content="Divine Knight: Ascent of Wrath, Eques Studio'nun Android ve Windows PC için geliştirdiği 2D karanlık fantastik aksiyon platform oyunu. Yemin et, yükselişe katıl." />
@@ -48,19 +34,94 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "url": "https://equesstudio.com/tr/",
-  "name": "Divine Knight: Ascent of Wrath",
-  "inLanguage": "tr",
-  "isPartOf": {
-    "@id": "https://equesstudio.com/#website"
-  },
-  "about": {
-    "@id": "https://equesstudio.com/#game"
-  },
-  "publisher": {
-    "@id": "https://equesstudio.com/#studio"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://equesstudio.com/#studio",
+      "name": "Eques Studio",
+      "url": "https://equesstudio.com/",
+      "logo": "https://equesstudio.com/assets/eques-crest.png",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Muhammet Ali Göksel",
+          "jobTitle": "Graphic & Level Designer, Narrative Writer"
+        },
+        {
+          "@type": "Person",
+          "name": "Kadir İnce",
+          "jobTitle": "Developer & Project Manager"
+        },
+        {
+          "@type": "Person",
+          "name": "Emir Günç",
+          "jobTitle": "Game Programmer"
+        }
+      ],
+      "email": "equest.364@gmail.com",
+      "description": "Eques Studio, Android ve Windows için atmosferik aksiyon oyunları geliştiren üç kişilik bağımsız bir oyun stüdyosu.",
+      "sameAs": [
+        "https://www.instagram.com/equesstudio_/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://equesstudio.com/#website",
+      "name": "Eques Studio",
+      "url": "https://equesstudio.com/",
+      "inLanguage": "tr",
+      "publisher": {
+        "@id": "https://equesstudio.com/#studio"
+      }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://equesstudio.com/#game",
+      "name": "Divine Knight: Ascent of Wrath",
+      "alternateName": "Divine Knight",
+      "url": "https://equesstudio.com/",
+      "image": "https://equesstudio.com/assets/og-image.jpg",
+      "description": "Dövüş, paryalar ve çok aşamalı patron savaşları üzerine kurulu, yakında çıkacak 2D karanlık fantastik aksiyon platform oyunu.",
+      "genre": [
+        "Aksiyon",
+        "Platform",
+        "Karanlık fantazi"
+      ],
+      "gamePlatform": [
+        "Android",
+        "Windows PC"
+      ],
+      "operatingSystem": "Android, Windows",
+      "applicationCategory": "GameApplication",
+      "character": {
+        "@type": "Person",
+        "name": "Elian Lethe"
+      },
+      "creativeWorkStatus": "In development",
+      "author": {
+        "@id": "https://equesstudio.com/#studio"
+      },
+      "publisher": {
+        "@id": "https://equesstudio.com/#studio"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://equesstudio.com/tr/#webpage",
+      "url": "https://equesstudio.com/tr/",
+      "name": "Divine Knight: Ascent of Wrath | Eques Studio",
+      "inLanguage": "tr",
+      "isPartOf": {
+        "@id": "https://equesstudio.com/#website"
+      },
+      "about": {
+        "@id": "https://equesstudio.com/#game"
+      },
+      "publisher": {
+        "@id": "https://equesstudio.com/#studio"
+      }
+    }
+  ]
 }
   </script>
 </head>
@@ -287,7 +348,7 @@
             <p class="team-desc">
               Divine Knight: Ascent of Wrath, Android ve Windows için 2D karanlık fantastik aksiyon platform oyunu.
             </p>
-            <a href="#divine-knight" class="btn-secondary">Oyunu incele</a>
+            <a href="divine-knight.html" class="btn-secondary">Oyunu incele</a>
           </article>
         </div>
       </div>
